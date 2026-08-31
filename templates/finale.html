@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>The Final Bloom 🌸</title>
+
+    <!-- Dedicated Finale CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/finale.css') }}">
+</head>
+
+
+<body class="rin-finale-page">
+
+    <!-- ✨ BACKGROUND STARS -->
+    <div class="rin-stars"></div>
+
+
+    <!-- 🌸 GOLDEN LOTUS SCENE -->
+    <div class="rin-lotus-scene">
+
+        <!-- Golden Aura -->
+        <div class="rin-lotus-aura"></div>
+
+
+        <!-- 🌸 LOTUS -->
+        <div class="rin-lotus">
+
+            <!-- STEM -->
+            <div class="rin-lotus-stem"></div>
+
+
+            <!-- OUTER PETALS -->
+            <div class="rin-lotus-petal rin-lotus-outer rin-outer p1"></div>
+            <div class="rin-lotus-petal rin-lotus-outer rin-outer p2"></div>
+            <div class="rin-lotus-petal rin-lotus-outer rin-outer p3"></div>
+            <div class="rin-lotus-petal rin-lotus-outer rin-outer p4"></div>
+            <div class="rin-lotus-petal rin-lotus-outer rin-outer p5"></div>
+
+
+            <!-- MIDDLE PETALS -->
+            <div class="rin-lotus-petal rin-lotus-middle rin-middle p6"></div>
+            <div class="rin-lotus-petal rin-lotus-middle rin-middle p7"></div>
+            <div class="rin-lotus-petal rin-lotus-middle rin-middle p8"></div>
+            <div class="rin-lotus-petal rin-lotus-middle rin-middle p9"></div>
+
+
+            <!-- INNER PETALS -->
+            <div class="rin-lotus-petal rin-lotus-inner rin-inner p10"></div>
+            <div class="rin-lotus-petal rin-lotus-inner rin-inner p11"></div>
+            <div class="rin-lotus-petal rin-lotus-inner rin-inner p12"></div>
+
+
+            <!-- ✨ GOLDEN CENTER -->
+            <div class="rin-lotus-center"></div>
+
+        </div>
+
+
+        <!-- ✨ SPARKLES -->
+        <div class="rin-lotus-sparkles">
+
+            <span>✦</span>
+            <span>✧</span>
+            <span>✦</span>
+            <span>✧</span>
+            <span>✦</span>
+            <span>✧</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- 🌸 FINAL MESSAGE -->
+    <main class="rin-finale-content">
+
+        <div class="rin-finale-divider">
+            ✦ ───── 🌸 ───── ✦
+        </div>
+
+        <h1>You've reached the end...</h1>
+
+        <p class="rin-finale-main-text">
+            Take a moment to look back at all the little things
+            created just for you in
+            <span>WishBox Rin</span>.
+        </p>
+
+
+        <div class="rin-small-sparkles">
+            ✧ ✦ ✧ ✦ ✧
+        </div>
+
+
+        <p class="rin-finale-sub-text">
+            Every page, every word, and every wish was created
+            with love and care, just for your special day. 💗
+        </p>
+
+    </main>
+
+
+    <!-- 🌸 FINAL NAVIGATION -->
+    <div class="rin-finale-navigation">
+
+        <!-- Previous Page -->
+        <a href="/petal8"
+           class="rin-previous-link">
+
+            <button type="button"
+                    class="rin-previous-button">
+
+                ← Previous
+
+            </button>
+
+        </a>
+
+
+        <!-- End WishBox -->
+        <button id="rinCloseWishBox"
+                class="rin-close-button"
+                type="button">
+
+            🌸 End WishBox Rin ✨
+
+        </button>
+
+    </div>
+
+
+    <!-- 🌸 CONFIRMATION POPUP -->
+    <div id="rinConfirmPopup"
+         class="rin-popup">
+
+        <div class="rin-popup-box">
+
+            <div class="rin-popup-lotus">
+                🌸
+            </div>
+
+            <h2>Before you go...</h2>
+
+            <p>
+                Are you sure you want to quit or close
+                this WishBox?
+            </p>
+
+
+            <div class="rin-popup-buttons">
+
+                <button id="rinStayButton"
+                        class="rin-popup-no"
+                        type="button">
+
+                    No
+
+                </button>
+
+
+                <button id="rinLeaveButton"
+                        class="rin-popup-yes"
+                        type="button">
+
+                    Yes
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 💗 THANK YOU POPUP -->
+    <div id="rinThankPopup"
+         class="rin-popup">
+
+        <div class="rin-popup-box rin-thank-box">
+
+            <div class="rin-popup-lotus">
+                ✨🌸✨
+            </div>
+
+            <h2>Thank You 💗</h2>
+
+            <p>
+                Thank you for opening WishBox Rin
+                and for letting these little wishes
+                be a part of your special day.
+                <br><br>
+                Wishing you a very Happy Birthday once again! 🎂✨
+            </p>
+
+
+            <button id="rinThanksButton"
+                    class="rin-popup-thanks"
+                    type="button">
+
+                Thanks ✨
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Finale JavaScript -->
+    <script
+        src="{{ url_for('static', filename='js/finale.js') }}">
+    </script>
+
+</body>
+
+</html>

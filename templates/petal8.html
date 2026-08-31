@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>One Last Wish 💖</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>One Last Wish 💖</h1>
+
+    <p>
+        And that's the end of this little WishBox 🌸
+    </p>
+
+    <br>
+
+    <p>
+        I hope these little pages gave you a few reasons to smile, that somewhere along the way, they made your birthday a little more special.
+    </p>
+
+    <br>
+
+    <p>
+        May the year ahead bring you beutiful memories, countless reasons to smile, and many moments worth remembering. ✨
+    </p>
+
+    <br>
+
+    <h2>🎂 Happy Birthday 🎂</h2>
+
+    <br>
+
+    <p>
+        Thank You For Opening My WishBox 🌙
+    </p>
+
+    <div class="page-navigation">
+
+        <a href="/petal7">
+            <button>Previous Page 🔙</button>
+        </a>
+
+        <a href="/finale">
+            <button type="button">Continue to Finale ✨</button>
+        </a>
+
+    </div>
+
+</div>
+
+<!-- 🎵 Page switching sound -->
+<audio id="pageSound" preload="auto">
+    <source src="{{ url_for('static', filename='sounds/page-switch.mp3') }}"
+            type="audio/mpeg">
+</audio>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

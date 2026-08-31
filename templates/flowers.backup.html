@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Moment 🌸</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="flower-page">
+
+    <div class="flower-scene">
+
+        <div class="flower-glow"></div>
+
+        <div class="flower">
+
+            <!-- 🌹 Outer petals -->
+            <span class="petal outer" style="--r: 0deg;"></span>
+            <span class="petal outer" style="--r: 72deg;"></span>
+            <span class="petal outer" style="--r: 144deg;"></span>
+            <span class="petal outer" style="--r: 216deg;"></span>
+            <span class="petal outer" style="--r: 288deg;"></span>
+
+            <!-- 🌷 Middle petals -->
+            <span class="petal middle" style="--r: 36deg;"></span>
+            <span class="petal middle" style="--r: 108deg;"></span>
+            <span class="petal middle" style="--r: 180deg;"></span>
+            <span class="petal middle" style="--r: 252deg;"></span>
+            <span class="petal middle" style="--r: 324deg;"></span>
+
+            <!-- 🌸 Inner petals -->
+            <span class="petal inner" style="--r: 0deg;"></span>
+            <span class="petal inner" style="--r: 72deg;"></span>
+            <span class="petal inner" style="--r: 144deg;"></span>
+            <span class="petal inner" style="--r: 216deg;"></span>
+            <span class="petal inner" style="--r: 288deg;"></span>
+
+            <!-- ✨ Glowing center -->
+            <div class="flower-center">
+                <div class="center-light"></div>
+            </div>
+
+        </div>
+
+
+        <!-- ✨ Sparkles -->
+        <div class="flower-sparkles">
+
+            <span>✦</span>
+            <span>✧</span>
+            <span>✦</span>
+            <span>✧</span>
+            <span>✦</span>
+            <span>✧</span>
+
+        </div>
+
+
+        <div class="flower-text">
+
+            <h1>🌸</h1>
+
+            <p>
+                A little something before we begin... ✨
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="page-navigation flower-navigation">
+
+        <a href="/petal1">
+            <button>Continue ✨</button>
+        </a>
+
+    </div>
+
+
+    <!-- 🎵 Page Transition Sound -->
+
+    <audio id="pageSound" preload="auto">
+
+        <source
+            src="{{ url_for('static', filename='sounds/page-switch.mp3') }}"
+            type="audio/mpeg">
+
+    </audio>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

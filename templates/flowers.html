@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Moment 🌸</title>
+
+    <!-- Dedicated CSS: avoids conflicts with the huge old style.css -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/flower.css') }}">
+</head>
+
+<body class="rin-flower-page">
+
+    <div class="rin-flower-scene">
+
+        <div class="rin-flower-aura"></div>
+
+        <!-- 🌸 THE FLOWER -->
+        <div class="rin-flower">
+
+            <!-- OUTER PETALS -->
+            <div class="rin-flower-petal rin-outer" style="--r: 0deg;"></div>
+            <div class="rin-flower-petal rin-outer" style="--r: 72deg;"></div>
+            <div class="rin-flower-petal rin-outer" style="--r: 144deg;"></div>
+            <div class="rin-flower-petal rin-outer" style="--r: 216deg;"></div>
+            <div class="rin-flower-petal rin-outer" style="--r: 288deg;"></div>
+
+            <!-- MIDDLE PETALS -->
+            <div class="rin-flower-petal rin-middle" style="--r: 36deg;"></div>
+            <div class="rin-flower-petal rin-middle" style="--r: 108deg;"></div>
+            <div class="rin-flower-petal rin-middle" style="--r: 180deg;"></div>
+            <div class="rin-flower-petal rin-middle" style="--r: 252deg;"></div>
+            <div class="rin-flower-petal rin-middle" style="--r: 324deg;"></div>
+
+            <!-- INNER PETALS -->
+            <div class="rin-flower-petal rin-inner" style="--r: 0deg;"></div>
+            <div class="rin-flower-petal rin-inner" style="--r: 90deg;"></div>
+            <div class="rin-flower-petal rin-inner" style="--r: 180deg;"></div>
+            <div class="rin-flower-petal rin-inner" style="--r: 270deg;"></div>
+
+            <!-- GOLDEN CENTER -->
+            <div class="rin-flower-center">
+                <div class="rin-center-light"></div>
+            </div>
+
+        </div>
+
+        <!-- ✨ SPARKLES -->
+        <div class="rin-sparkles">
+            <span>✦</span>
+            <span>✧</span>
+            <span>✦</span>
+            <span>✧</span>
+            <span>✦</span>
+            <span>✧</span>
+        </div>
+
+        <!-- MESSAGE -->
+        <div class="rin-flower-text">
+            <h1>🌸</h1>
+            <p>A little something before we begin... ✨</p>
+        </div>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="rin-flower-navigation">
+
+        <a href="/">
+            <button type="button">← Previous</button>
+        </a>
+
+        <a href="/petal1">
+            <button type="button" class="rin-continue">Continue ✨</button>
+        </a>
+
+    </div>
+
+    <audio id="pageSound" preload="auto">
+        <source
+            src="{{ url_for('static', filename='sounds/page-switch.mp3') }}"
+            type="audio/mpeg">
+    </audio>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

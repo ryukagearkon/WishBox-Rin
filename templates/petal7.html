@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>A Few More Little Memories 🌸</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="card">
+
+    <h1>✨ A Few More Little Memories ✨</h1>
+
+    <p>
+        And before this little WishBox comes to an end,
+        I wanted to leave these memories here too. 🌸
+    </p>
+
+
+    <!-- =====================================================
+         SPECIAL GIFT 1
+         ===================================================== -->
+
+    <div class="gift special-memory-gift">
+
+        <h2>🌸 A Special Memory</h2>
+
+        <p>
+            A little memory saved here,
+            something simple but special. ✨
+        </p>
+
+
+        <img
+            src="{{ url_for('static', filename='images/special1.jpg') }}"
+            alt="Special Memory 1 🌸"
+            class="special-memory-image"
+        >
+
+
+        <br>
+
+
+        <a
+            href="{{ url_for('static', filename='images/special1.jpg') }}"
+            download="special1.jpg"
+            class="download-link"
+        >
+
+            <button>
+                Download Gift 📥
+            </button>
+
+        </a>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         SPECIAL GIFT 2
+         ===================================================== -->
+
+    <div class="gift special-memory-gift">
+
+        <h2>💗 Another Special Memory</h2>
+
+        <p>
+            One more little thing to keep,
+            because some memories deserve a place
+            of their own. 🌷
+        </p>
+
+
+        <img
+            src="{{ url_for('static', filename='images/special2.jpg') }}"
+            alt="Special Memory 2 💗"
+            class="special-memory-image"
+        >
+
+
+        <br>
+
+
+        <a
+            href="{{ url_for('static', filename='images/special2.jpg') }}"
+            download="special2.jpg"
+            class="download-link"
+        >
+
+            <button>
+                Download Gift 📥
+            </button>
+
+        </a>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         PAGE NAVIGATION
+         ===================================================== -->
+
+    <div class="page-navigation">
+
+        <a href="/petal6">
+            <button>
+                Previous Page 🔙
+            </button>
+        </a>
+
+
+        <a href="/petal8">
+            <button>
+                Continue ✨
+            </button>
+        </a>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- 🎵 PAGE SWITCH SOUND -->
+
+<audio id="pageSound" preload="auto">
+
+    <source
+        src="{{ url_for('static', filename='sounds/page-switch.mp3') }}"
+        type="audio/mpeg"
+    >
+
+</audio>
+
+
+
+<script
+    src="{{ url_for('static', filename='js/script.js') }}"
+></script>
+
+
+</body>
+
+</html>

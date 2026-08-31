@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Petal 3 🌙</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Petal 3 🌙</h1>
+
+    <p>
+        You bring light to other's life through your kindness
+    </p>
+
+    <br>
+
+    <p>
+        On your birthday 🎂, I simply hope that life gives you Kindness and Happiness 😊 A million times over ❤️
+    </p>
+
+    <div class="page-navigation">
+
+        <a href="/petal2">
+            <button>Previous Page 🔙</button>
+        </a>
+
+        <a href="/petal4">
+            <button>Continue ✨</button>
+        </a>
+
+    </div>
+
+</div>
+
+<!-- 🎵 Page switching sound -->
+<audio id="pageSound" preload="auto">
+    <source src="{{ url_for('static', filename='sounds/page-switch.mp3') }}"
+            type="audio/mpeg">
+</audio>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

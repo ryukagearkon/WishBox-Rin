@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Petal 1 🌸</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>🌸 Petal 1 🌸</h1>
+
+    <p>
+        Every Little Journey Begins With A Single Step ...
+    </p>
+
+    <p>
+        I hope this little journey brings a smile
+        to your face and makes your birthday
+        a little more special. 🌷
+    </p>
+
+    <div class="page-navigation">
+
+        <a href="/">
+            <button>Previous Page 🔙</button>
+        </a>
+
+        <a href="/petal2">
+            <button>Continue ✨</button>
+        </a>
+
+    </div>
+
+</div>
+
+<!-- 🎵 Page switching sound -->
+<audio id="pageSound" preload="auto">
+    <source src="{{ url_for('static', filename='sounds/page-switch.mp3') }}"
+            type="audio/mpeg">
+</audio>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

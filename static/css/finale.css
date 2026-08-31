@@ -1,0 +1,1361 @@
+/* =========================================================
+   WISHBOX RIN — FINAL GOLDEN LOTUS
+   COMPLETE FINALE CSS
+   ========================================================= */
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+.rin-finale-page {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    color: #f7e6b0;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 50% 28%,
+            rgba(135, 80, 10, 0.28),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 50% 65%,
+            rgba(80, 45, 5, 0.16),
+            transparent 42%
+        ),
+        linear-gradient(
+            180deg,
+            #030303 0%,
+            #080603 48%,
+            #020202 100%
+        );
+
+    position: relative;
+}
+
+
+/* =========================================================
+   BACKGROUND STARS
+   ========================================================= */
+
+.rin-stars {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: 0.9;
+
+    background-image:
+        radial-gradient(circle, #ffd86a 1px, transparent 1.8px),
+        radial-gradient(circle, #ffffff 1px, transparent 1.5px),
+        radial-gradient(circle, #dba62c 1px, transparent 1.7px);
+
+    background-size:
+        110px 110px,
+        170px 170px,
+        230px 230px;
+
+    background-position:
+        15px 30px,
+        70px 100px,
+        130px 20px;
+
+    animation:
+        rinStarGlow 4s ease-in-out infinite;
+
+    z-index: 0;
+}
+
+
+@keyframes rinStarGlow {
+
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 0.9;
+    }
+
+}
+
+
+/* =========================================================
+   LOTUS SCENE
+   ========================================================= */
+
+.rin-lotus-scene {
+    position: relative;
+
+    width: 100%;
+    height: 540px;
+
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    z-index: 2;
+}
+
+
+/* =========================================================
+   GOLDEN AURA
+   ========================================================= */
+
+.rin-lotus-aura {
+    position: absolute;
+
+    width: 420px;
+    height: 420px;
+
+    left: 50%;
+    bottom: 15px;
+
+    transform:
+        translateX(-50%)
+        scale(0.2);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 203, 60, 0.45) 0%,
+            rgba(255, 153, 20, 0.20) 35%,
+            rgba(255, 110, 0, 0.08) 55%,
+            transparent 72%
+        );
+
+    filter: blur(22px);
+
+    opacity: 0;
+
+    animation:
+        rinAuraRise 5s ease-out forwards,
+        rinAuraPulse 4s ease-in-out 5s infinite;
+
+    z-index: 1;
+}
+
+
+@keyframes rinAuraRise {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateX(-50%)
+            translateY(100px)
+            scale(0.2);
+    }
+
+    45% {
+        opacity: 0.75;
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateX(-50%)
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+@keyframes rinAuraPulse {
+
+    0%,
+    100% {
+        opacity: 0.75;
+
+        transform:
+            translateX(-50%)
+            scale(1);
+    }
+
+    50% {
+        opacity: 1;
+
+        transform:
+            translateX(-50%)
+            scale(1.12);
+    }
+
+}
+
+
+/* =========================================================
+   LOTUS CONTAINER
+   ========================================================= */
+
+.rin-lotus {
+    position: relative;
+
+    width: 310px;
+    height: 330px;
+
+    margin-bottom: 25px;
+
+    transform:
+        translateY(260px)
+        scale(0.35);
+
+    transform-origin:
+        bottom center;
+
+    opacity: 0;
+
+    animation:
+        rinLotusRise
+        2.2s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        forwards;
+
+    z-index: 10;
+}
+
+
+@keyframes rinLotusRise {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(280px)
+            scale(0.28);
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateY(-37px)
+            scale(1);
+    }
+
+}
+
+
+/* =========================================================
+   STEM
+   ========================================================= */
+
+.rin-lotus-stem {
+    position: absolute;
+
+    width: 8px;
+    height: 150px;
+
+    left: 50%;
+    bottom: 0;
+
+    transform:
+        translateX(-50%)
+        scaleY(0);
+
+    transform-origin: bottom;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #6c4100,
+            #f5b72b,
+            #fff1a8,
+            #d28a09,
+            #5a3500
+        );
+
+    box-shadow:
+        0 0 8px rgba(255, 190, 45, 0.8),
+        0 0 22px rgba(255, 160, 20, 0.5);
+
+    animation:
+        rinStemGrow
+        1.7s
+        ease-out
+        0.25s
+        forwards;
+
+    z-index: 2;
+}
+
+
+@keyframes rinStemGrow {
+
+    from {
+        transform:
+            translateX(-50%)
+            scaleY(0);
+    }
+
+    to {
+        transform:
+            translateX(-50%)
+            scaleY(1);
+    }
+
+}
+
+
+/* =========================================================
+   LOTUS PETAL BASE
+   ========================================================= */
+
+.rin-lotus-petal {
+    position: absolute;
+
+    left: 50%;
+    bottom: 105px;
+
+    transform-origin:
+        50% 100%;
+
+    opacity: 0;
+
+    border-radius:
+        58% 58% 45% 45% /
+        78% 78% 32% 32%;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            #fff8c8 0%,
+            #ffe783 18%,
+            #ffc33c 45%,
+            #e58b08 75%,
+            #8f4d00 100%
+        );
+
+    border:
+        1px solid
+        rgba(255, 239, 160, 0.7);
+
+    box-shadow:
+        inset 0 7px 14px rgba(255,255,255,0.45),
+        inset 0 -12px 18px rgba(125,65,0,0.28),
+        0 0 12px rgba(255,185,30,0.7),
+        0 0 30px rgba(255,135,0,0.35);
+
+    filter:
+        drop-shadow(
+            0 0 8px
+            rgba(255,190,45,0.65)
+        );
+
+    z-index: 5;
+}
+
+
+/* =========================================================
+   OUTER PETALS
+   ========================================================= */
+
+.rin-lotus-outer {
+    width: 115px;
+    height: 165px;
+
+    margin-left: -57.5px;
+
+    animation:
+        rinOuterBloom
+        2.5s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        1.8s
+        forwards;
+
+    z-index: 3;
+}
+
+
+@keyframes rinOuterBloom {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            rotate(0deg)
+            translateY(70px)
+            scale(0.18);
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            rotate(var(--lotus-r, 0deg))
+            translateY(-42px)
+            scale(1);
+    }
+
+}
+
+
+/* OUTER PETAL POSITIONS */
+
+.rin-outer.p1 {
+    --lotus-r: 0deg;
+}
+
+.rin-outer.p2 {
+    --lotus-r: 58deg;
+}
+
+.rin-outer.p3 {
+    --lotus-r: 116deg;
+}
+
+.rin-outer.p4 {
+    --lotus-r: 244deg;
+}
+
+.rin-outer.p5 {
+    --lotus-r: 302deg;
+}
+
+
+/* =========================================================
+   MIDDLE PETALS
+   ========================================================= */
+
+.rin-lotus-middle {
+    width: 96px;
+    height: 145px;
+
+    margin-left: -48px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 18%,
+            #fffbd8 0%,
+            #ffe88d 20%,
+            #ffbf35 52%,
+            #d77a00 100%
+        );
+
+    animation:
+        rinMiddleBloom
+        2.2s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        2.15s
+        forwards;
+
+    z-index: 8;
+}
+
+
+@keyframes rinMiddleBloom {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            rotate(0deg)
+            translateY(55px)
+            scale(0.15);
+    }
+
+    45% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            rotate(var(--lotus-r, 0deg))
+            translateY(-34px)
+            scale(1);
+    }
+
+}
+
+
+/* MIDDLE PETAL POSITIONS */
+
+.rin-middle.p6 {
+    --lotus-r: 25deg;
+}
+
+.rin-middle.p7 {
+    --lotus-r: 85deg;
+}
+
+.rin-middle.p8 {
+    --lotus-r: 155deg;
+}
+
+.rin-middle.p9 {
+    --lotus-r: 205deg;
+}
+
+
+/* =========================================================
+   INNER PETALS
+   ========================================================= */
+
+.rin-lotus-inner {
+    width: 78px;
+    height: 118px;
+
+    margin-left: -39px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 15%,
+            #ffffff 0%,
+            #fff4b7 25%,
+            #ffd45a 55%,
+            #d87900 100%
+        );
+
+    animation:
+        rinInnerBloom
+        1.8s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        2.65s
+        forwards;
+
+    z-index: 12;
+}
+
+
+@keyframes rinInnerBloom {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            rotate(0deg)
+            translateY(40px)
+            scale(0.12);
+    }
+
+    45% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            rotate(var(--lotus-r, 0deg))
+            translateY(-25px)
+            scale(1);
+    }
+
+}
+
+
+/* INNER PETAL POSITIONS */
+
+.rin-inner.p10 {
+    --lotus-r: 0deg;
+}
+
+.rin-inner.p11 {
+    --lotus-r: 72deg;
+}
+
+.rin-inner.p12 {
+    --lotus-r: 288deg;
+}
+
+
+/* =========================================================
+   LOTUS CENTER
+   ========================================================= */
+
+.rin-lotus-center {
+    position: absolute;
+
+    width: 80px;
+    height: 80px;
+
+    /* Centered exactly with the flower */
+    left: 50%;
+
+    bottom: 76px;
+
+    transform:
+        translateX(-50%)
+        scale(0);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff 0%,
+            #fff3a0 18%,
+            #ffd23e 50%,
+            #e99300 100%
+        );
+
+    box-shadow:
+        0 0 10px #fff6ad,
+        0 0 28px #ffd24c,
+        0 0 65px rgba(255,174,20,0.9),
+        0 0 110px rgba(255,125,0,0.45);
+
+    opacity: 0;
+
+    animation:
+        rinCenterBloom
+        1.3s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        3.35s
+        forwards,
+
+        rinCenterPulse
+        3s
+        ease-in-out
+        4.65s
+        infinite;
+
+    z-index: 25;
+}
+
+
+@keyframes rinCenterBloom {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateX(-50%)
+            scale(0);
+    }
+
+    70% {
+        opacity: 1;
+
+        transform:
+            translateX(-50%)
+            scale(1.25);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateX(-50%)
+            scale(1);
+    }
+
+}
+
+
+@keyframes rinCenterPulse {
+
+    0%,
+    100% {
+        filter: brightness(1);
+
+        transform:
+            translateX(-50%)
+            scale(1);
+    }
+
+    50% {
+        filter: brightness(1.25);
+
+        transform:
+            translateX(-50%)
+            scale(1.08);
+    }
+
+}
+
+
+/* =========================================================
+   LOTUS SPARKLES
+   ========================================================= */
+
+.rin-lotus-sparkles {
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    left: 50%;
+    bottom: 35px;
+
+    transform:
+        translateX(-50%);
+
+    pointer-events: none;
+
+    z-index: 30;
+}
+
+
+.rin-lotus-sparkles span {
+    position: absolute;
+
+    color: #ffe88a;
+
+    font-size: 28px;
+
+    opacity: 0;
+
+    text-shadow:
+        0 0 8px #fff4ae,
+        0 0 20px #ffc83d;
+
+    animation:
+        rinSparkleAppear
+        1.5s
+        ease-out
+        forwards;
+}
+
+
+.rin-lotus-sparkles span:nth-child(1) {
+    left: 8%;
+    top: 48%;
+    animation-delay: 3.4s;
+}
+
+.rin-lotus-sparkles span:nth-child(2) {
+    right: 8%;
+    top: 35%;
+    animation-delay: 3.7s;
+}
+
+.rin-lotus-sparkles span:nth-child(3) {
+    left: 25%;
+    top: 12%;
+    animation-delay: 4s;
+}
+
+.rin-lotus-sparkles span:nth-child(4) {
+    right: 22%;
+    top: 10%;
+    animation-delay: 4.2s;
+}
+
+.rin-lotus-sparkles span:nth-child(5) {
+    left: 43%;
+    top: 0;
+    animation-delay: 4.4s;
+}
+
+.rin-lotus-sparkles span:nth-child(6) {
+    right: 12%;
+    bottom: 15%;
+    animation-delay: 4.6s;
+}
+
+
+@keyframes rinSparkleAppear {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            scale(0)
+            rotate(0deg);
+    }
+
+    60% {
+        opacity: 1;
+
+        transform:
+            scale(1.4)
+            rotate(90deg);
+    }
+
+    100% {
+        opacity: 0.75;
+
+        transform:
+            scale(1)
+            rotate(180deg);
+    }
+
+}
+
+
+/* =========================================================
+   FINAL CONTENT
+   ========================================================= */
+
+.rin-finale-content {
+    position: relative;
+
+    width: 90%;
+    max-width: 750px;
+
+    margin:
+        -15px auto 0;
+
+    text-align: center;
+
+    z-index: 20;
+
+    opacity: 0;
+
+    transform:
+        translateY(25px);
+
+    animation:
+        rinFinalReveal
+        1.5s
+        ease-out
+        4.2s
+        forwards;
+}
+
+
+.rin-finale-divider {
+    color: #d8a931;
+
+    font-size: 18px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 20px;
+
+    text-shadow:
+        0 0 10px rgba(255,210,70,0.7);
+}
+
+
+.rin-finale-content h1 {
+    margin: 0 0 24px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-weight: 400;
+
+    font-size:
+        clamp(36px, 8vw, 58px);
+
+    color: #f3cf71;
+
+    text-shadow:
+        0 0 10px rgba(255,205,70,0.5),
+        0 0 28px rgba(255,160,20,0.25);
+}
+
+
+.rin-finale-main-text,
+.rin-finale-sub-text {
+    margin-left: auto;
+    margin-right: auto;
+
+    color: #eadfc4;
+
+    font-size:
+        clamp(17px, 4.5vw, 22px);
+
+    line-height: 1.6;
+
+    max-width: 680px;
+}
+
+
+.rin-finale-main-text span {
+    color: #ffb8cf;
+
+    font-weight: 600;
+
+    text-shadow:
+        0 0 12px rgba(255,120,175,0.4);
+}
+
+
+.rin-small-sparkles {
+    margin: 24px 0;
+
+    color: #e8bb47;
+
+    letter-spacing: 8px;
+
+    font-size: 18px;
+
+    text-shadow:
+        0 0 12px rgba(255,200,60,0.8);
+}
+
+
+.rin-finale-sub-text {
+    color: #d9c9a5;
+}
+
+
+/* =========================================================
+   CONTENT REVEAL
+   ========================================================= */
+
+@keyframes rinFinalReveal {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.rin-finale-navigation {
+    position: relative;
+
+    width: 90%;
+    max-width: 520px;
+
+    margin:
+        38px auto 55px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    text-align: center;
+
+    z-index: 30;
+
+    opacity: 0;
+
+    transform:
+        translateY(20px);
+
+    animation:
+        rinButtonReveal
+        1.2s
+        ease-out
+        4.8s
+        forwards;
+}
+
+
+.rin-previous-button,
+.rin-close-button {
+    width: 100%;
+
+    min-height: 68px;
+
+    padding:
+        16px 25px;
+
+    border-radius: 50px;
+
+    cursor: pointer;
+
+    font-size:
+        clamp(18px, 5vw, 26px);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+
+/* PREVIOUS BUTTON */
+
+.rin-previous-button {
+    color: #f4ddb0;
+
+    border:
+        1px solid
+        rgba(255, 210, 100, 0.45);
+
+    background:
+        rgba(60, 42, 12, 0.65);
+
+    box-shadow:
+        0 0 12px rgba(255,190,45,0.15);
+}
+
+
+.rin-previous-button:hover,
+.rin-previous-button:active {
+    transform:
+        translateY(-2px)
+        scale(1.01);
+
+    box-shadow:
+        0 0 20px rgba(255,190,45,0.35);
+}
+
+
+/* END BUTTON */
+
+.rin-close-button {
+    border:
+        1px solid
+        rgba(255, 205, 70, 0.9);
+
+    color: #ffe5a1;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(70,45,5,0.9),
+            rgba(20,15,5,0.95)
+        );
+
+    box-shadow:
+        0 0 12px rgba(255,190,45,0.35),
+        inset 0 0 20px rgba(255,185,40,0.08);
+}
+
+
+.rin-close-button:hover,
+.rin-close-button:active {
+
+    transform:
+        translateY(-3px)
+        scale(1.02);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(115,75,8,0.95),
+            rgba(35,22,4,0.98)
+        );
+
+    box-shadow:
+        0 0 20px rgba(255,200,50,0.7),
+        0 0 45px rgba(255,150,10,0.3);
+}
+
+
+@keyframes rinButtonReveal {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   POPUPS
+   ========================================================= */
+
+.rin-popup {
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 22px;
+
+    background:
+        rgba(0,0,0,0.82);
+
+    backdrop-filter:
+        blur(8px);
+
+    z-index: 9999;
+}
+
+
+.rin-popup.rin-show {
+    display: flex;
+
+    animation:
+        rinPopupFade
+        0.35s
+        ease-out;
+}
+
+
+@keyframes rinPopupFade {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+.rin-popup-box {
+    width: 100%;
+    max-width: 430px;
+
+    padding:
+        35px 25px;
+
+    text-align: center;
+
+    border:
+        1px solid
+        rgba(255,205,70,0.55);
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #171005,
+            #050403
+        );
+
+    color: #f3e4bd;
+
+    box-shadow:
+        0 0 25px rgba(255,190,35,0.25),
+        0 0 80px rgba(255,140,0,0.12);
+}
+
+
+.rin-popup-lotus {
+    font-size: 48px;
+
+    margin-bottom: 12px;
+
+    filter:
+        drop-shadow(
+            0 0 15px
+            rgba(255,190,40,0.8)
+        );
+}
+
+
+.rin-popup-box h2 {
+    margin:
+        0 0 15px;
+
+    color: #f5cf6b;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 30px;
+}
+
+
+.rin-popup-box p {
+    margin:
+        0 auto 25px;
+
+    color: #e4d7ba;
+
+    font-size: 17px;
+
+    line-height: 1.6;
+}
+
+
+/* POPUP BUTTONS */
+
+.rin-popup-buttons {
+    display: flex;
+
+    gap: 14px;
+
+    justify-content: center;
+}
+
+
+.rin-popup button {
+    border: none;
+
+    border-radius: 30px;
+
+    padding:
+        13px 30px;
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.rin-popup button:active {
+    transform:
+        scale(0.96);
+}
+
+
+.rin-popup-no {
+    color: #f4ddb0;
+
+    background:
+        #332712;
+
+    border:
+        1px solid
+        rgba(255,210,100,0.3) !important;
+}
+
+
+.rin-popup-yes,
+.rin-popup-thanks {
+    color: #251500;
+
+    font-weight: 600;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffe07b,
+            #d99716
+        );
+
+    box-shadow:
+        0 0 16px rgba(255,185,30,0.4);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .rin-lotus-scene {
+        height: 500px;
+    }
+
+
+    /* Keep lotus proportional on mobile */
+    .rin-lotus {
+        transform:
+            translateY(260px)
+            scale(0.82);
+
+        transform-origin:
+            bottom center;
+    }
+
+
+    /* Final position: slightly higher */
+    @keyframes rinLotusRise {
+
+        0% {
+            opacity: 0;
+
+            transform:
+                translateY(260px)
+                scale(0.25);
+        }
+
+        30% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 1;
+
+            transform:
+                translateY(-37px)
+                scale(0.82);
+        }
+
+    }
+
+
+    .rin-lotus-aura {
+        width: 340px;
+        height: 340px;
+    }
+
+
+    .rin-lotus-sparkles {
+        width: 330px;
+        height: 330px;
+
+        bottom: 25px;
+    }
+
+
+    .rin-finale-content {
+        width: 88%;
+
+        margin-top: -5px;
+    }
+
+
+    .rin-finale-navigation {
+        width: 82%;
+
+        margin-top: 32px;
+    }
+
+
+    .rin-close-button,
+    .rin-previous-button {
+        min-height: 65px;
+    }
+
+}

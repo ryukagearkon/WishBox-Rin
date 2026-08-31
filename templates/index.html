@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday WishBox 🌸</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- 🌸 Glowing Flower Lights -->
+    <div class="flower-lights">
+
+        <span class="flower-light"></span>
+        <span class="flower-light"></span>
+        <span class="flower-light"></span>
+        <span class="flower-light"></span>
+        <span class="flower-light"></span>
+        <span class="flower-light"></span>
+        <span class="flower-light"></span>
+        <span class="flower-light"></span>
+
+    </div>
+
+
+    <div class="card index-card">
+
+        <div class="welcome-decoration">
+            🌷 ✨ 🌸 ✨ 🌷
+        </div>
+
+        <h1>
+            🌷🌸 Welcome<br>
+            to WishBox 🌸🌷
+        </h1>
+
+        <div class="moon-ring">
+            💍 🌙
+        </div>
+
+        <p class="welcome-text">
+            A little box filled with wishes,
+            <br>
+            smiles and tiny surprises. 💖
+        </p>
+
+
+        <div class="mini-message">
+
+            <span>🌸</span>
+
+            <p>
+                Something special is waiting inside...
+                <br>
+                Take your time and enjoy every little page. ✨
+            </p>
+
+            <span>🌸</span>
+
+        </div>
+
+
+        <a href="/flowers">
+            <button id="openBtn" class="main-button">
+                Open My WishBox 💖✨
+            </button>
+        </a>
+
+
+        <div id="letter" class="hidden">
+
+            <h2>💌 A little message for you 💌</h2>
+
+            <p>
+                This is just the beginning...
+                <br>
+                Every click will reveal another little surprise
+                made specially for you. 🌸
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- 🎵 Transition Sound -->
+    <audio id="pageSound" preload="auto">
+
+        <source
+            src="{{ url_for('static', filename='sounds/page-switch.mp3') }}"
+            type="audio/mpeg">
+
+    </audio>
+
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

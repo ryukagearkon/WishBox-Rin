@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Petal 4 🌸</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Petal 4 🌸</h1>
+
+    <p>
+        There are people whose presence makes ordinary moments feel a little warmer💍, even if they never notice it themselves.💎
+        <br>
+        On Your Birthday🎉, I hope this year brings countless reasons to smile.😊
+        <br>
+        Beautiful memories to treasure, and happiness that stays with you long after today.
+        <br>
+        You truly deserve it. 🌸
+    </p>
+
+    <div class="page-navigation">
+
+        <a href="/petal3">
+            <button>Previous Page 🔙</button>
+        </a>
+
+        <a href="/petal5">
+            <button>Continue ✨</button>
+        </a>
+
+    </div>
+
+</div>
+
+<!-- 🎵 Page switching sound -->
+<audio id="pageSound" preload="auto">
+    <source src="{{ url_for('static', filename='sounds/page-switch.mp3') }}"
+            type="audio/mpeg">
+</audio>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

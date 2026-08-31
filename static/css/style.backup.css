@@ -1,0 +1,2320 @@
+/* 🌸 WishBox Rin - Final Style */
+
+/* ============================= */
+/* 🌷 Main Page */
+/* ============================= */
+
+body {
+    background: #ffeef5;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    padding-top: 80px;
+    margin: 0;
+    overflow-x: hidden;
+
+    opacity: 1;
+    transition: opacity 0.45s ease;
+}
+
+
+/* ============================= */
+/* 🌸 SIMPLE PAGE FADE */
+/* ============================= */
+
+body.page-fade-out {
+    opacity: 0;
+}
+
+body.page-fade-in {
+    opacity: 0;
+}
+
+body.page-fade-in.page-ready {
+    opacity: 1;
+}
+
+
+/* ============================= */
+/* 🌸 Headings */
+/* ============================= */
+
+h1 {
+    color: #ff4f87;
+    font-size: 48px;
+}
+
+h2 {
+    color: #ff5f91;
+}
+
+
+/* ============================= */
+/* 💌 Paragraphs */
+/* ============================= */
+
+p {
+    color: #444;
+    font-size: 24px;
+    line-height: 1.6;
+}
+
+
+/* ============================= */
+/* 💗 Main Card */
+/* ============================= */
+
+.card {
+    width: 80%;
+    max-width: 450px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ============================= */
+/* 🎀 Buttons */
+/* ============================= */
+
+button {
+    background: #ff4f87;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background: #ff2f72;
+    transform: scale(1.03);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+
+/* ============================= */
+/* 🌸 Hidden Content */
+/* ============================= */
+
+.hidden {
+    display: none;
+}
+
+
+/* ============================= */
+/* 💌 Letter */
+/* ============================= */
+
+#letter {
+    margin-top: 25px;
+    padding: 20px;
+    background: #fff8fb;
+    border-radius: 20px;
+    border: 2px dashed #ff7aa8;
+}
+
+
+/* ============================= */
+/* 🔙 Navigation */
+/* ============================= */
+
+.page-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 25px;
+    flex-direction: column;
+}
+
+.page-navigation a {
+    display: block;
+    text-decoration: none;
+}
+
+
+/* ============================= */
+/* 🎁 Gifts */
+/* ============================= */
+
+.gift {
+    margin-top: 25px;
+    padding: 20px;
+    background: #fff8fb;
+    border-radius: 20px;
+    border: 2px solid #ffd1e0;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08);
+}
+
+.gift h2 {
+    margin-top: 0;
+}
+
+.gift p {
+    font-size: 20px;
+}
+
+
+/* ============================= */
+/* 🎁 Gift Preview */
+/* ============================= */
+
+.gift-preview {
+    margin-top: 25px;
+    padding: 20px;
+    background: #fff8fb;
+    border-radius: 20px;
+    border: 2px dashed #ff7aa8;
+}
+
+.gift-preview p {
+    font-size: 20px;
+}
+
+
+/* ============================= */
+/* 🖼️ Gift Image */
+/* ============================= */
+
+.gift-image {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 18px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ============================= */
+/* 📱 Mobile Friendly */
+/* ============================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding-top: 40px;
+    }
+
+    .card {
+        width: 80%;
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    p {
+        font-size: 20px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 11px 22px;
+    }
+
+    .gift p,
+    .gift-preview p {
+        font-size: 18px;
+    }
+
+}
+
+
+/* =========================================
+   🌸 INDEX PAGE DECORATION
+   ========================================= */
+
+.index-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-decoration {
+    font-size: 28px;
+    margin-bottom: 15px;
+    letter-spacing: 8px;
+}
+
+.moon-ring {
+    font-size: 42px;
+    margin: 15px 0 20px;
+    animation: softGlow 3s ease-in-out infinite;
+}
+
+.welcome-text {
+    font-size: 23px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.mini-message {
+    margin: 25px auto;
+    padding: 15px 12px;
+    background: #fff8fb;
+    border-radius: 20px;
+    border: 2px dashed #ff9abc;
+    width: 90%;
+    box-sizing: border-box;
+}
+
+.mini-message p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+.mini-message span {
+    font-size: 22px;
+}
+
+.main-button {
+    margin-top: 10px;
+    padding: 15px 30px;
+    font-size: 20px;
+
+    box-shadow:
+        0 6px 15px rgba(255, 79, 135, 0.25);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.main-button:hover {
+    transform: scale(1.04);
+
+    box-shadow:
+        0 8px 20px rgba(255, 79, 135, 0.35);
+}
+
+
+/* =========================================
+   🌸 GLOWING FLOWER LIGHTS
+   ========================================= */
+
+.flower-lights {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.flower-light {
+    position: absolute;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50% 50% 50% 0;
+
+    background: #ff8fc0;
+
+    filter:
+        blur(2px)
+        drop-shadow(0 0 8px #ff8fc0)
+        drop-shadow(0 0 16px #ffd1e3);
+
+    opacity: 0.7;
+
+    animation:
+        floatingFlower 6s ease-in-out infinite,
+        flowerGlow 2.5s ease-in-out infinite;
+}
+
+.flower-light:nth-child(1) {
+    top: 12%;
+    left: 8%;
+    transform: rotate(45deg);
+    animation-delay: 0s;
+}
+
+.flower-light:nth-child(2) {
+    top: 20%;
+    right: 10%;
+    transform: rotate(120deg);
+    animation-delay: 1s;
+}
+
+.flower-light:nth-child(3) {
+    top: 48%;
+    left: 4%;
+    transform: rotate(25deg);
+    animation-delay: 2s;
+}
+
+.flower-light:nth-child(4) {
+    top: 55%;
+    right: 5%;
+    transform: rotate(150deg);
+    animation-delay: 0.5s;
+}
+
+.flower-light:nth-child(5) {
+    bottom: 20%;
+    left: 12%;
+    transform: rotate(70deg);
+    animation-delay: 1.5s;
+}
+
+.flower-light:nth-child(6) {
+    bottom: 15%;
+    right: 14%;
+    transform: rotate(200deg);
+    animation-delay: 2.5s;
+}
+
+.flower-light:nth-child(7) {
+    top: 35%;
+    left: 18%;
+    transform: rotate(95deg);
+    animation-delay: 3s;
+}
+
+.flower-light:nth-child(8) {
+    top: 38%;
+    right: 18%;
+    transform: rotate(240deg);
+    animation-delay: 1.8s;
+}
+
+@keyframes floatingFlower {
+
+    0% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -18px;
+    }
+
+    100% {
+        margin-top: 0;
+    }
+
+}
+
+@keyframes flowerGlow {
+
+    0% {
+        opacity: 0.35;
+        filter:
+            blur(2px)
+            drop-shadow(0 0 5px #ff8fc0);
+    }
+
+    50% {
+        opacity: 0.9;
+        filter:
+            blur(2px)
+            drop-shadow(0 0 12px #ff8fc0)
+            drop-shadow(0 0 22px #ffd1e3);
+    }
+
+    100% {
+        opacity: 0.35;
+        filter:
+            blur(2px)
+            drop-shadow(0 0 5px #ff8fc0);
+    }
+
+}
+
+@keyframes softGlow {
+
+    0% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 1;
+        filter:
+            drop-shadow(0 0 8px #ffb6d2);
+    }
+
+    100% {
+        opacity: 0.8;
+    }
+
+}
+
+
+/* =========================================
+   🌸 GORGEOUS BLOOMING FLOWER PAGE
+   ========================================= */
+
+.flower-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding-top: 25px;
+
+    background:
+        radial-gradient(
+            circle at 50% 38%,
+            rgba(255, 205, 225, 0.65),
+            transparent 32%
+        ),
+        #ffeef5;
+
+    overflow: hidden;
+}
+
+
+.flower-scene {
+    position: relative;
+
+    width: 100%;
+    min-height: 510px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ✨ Large glow */
+
+.flower-glow {
+    position: absolute;
+
+    width: 230px;
+    height: 230px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 180, 210, 0.75),
+            rgba(255, 210, 230, 0.35),
+            transparent 70%
+        );
+
+    filter: blur(18px);
+
+    opacity: 0;
+
+    animation:
+        bloomGlow 4s ease-out forwards,
+        glowBreathing 4s ease-in-out 4s infinite;
+}
+
+
+/* 🌷 Flower */
+
+.flower {
+    position: relative;
+
+    width: 190px;
+    height: 190px;
+
+    margin-bottom: 35px;
+
+    transform: scale(0.15);
+
+    opacity: 0;
+
+    animation:
+        flowerBloom 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+
+/* 🌸 Petals */
+
+.flower span {
+    position: absolute;
+
+    width: 82px;
+    height: 112px;
+
+    left: 54px;
+    top: 28px;
+
+    border-radius:
+        55% 55%
+        48% 48%;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            #ffb4d1 0%,
+            #ff82b5 48%,
+            #f95f9d 100%
+        );
+
+    box-shadow:
+        inset 0 5px 10px rgba(255,255,255,0.35),
+        0 5px 18px rgba(255,79,135,0.22);
+
+    transform-origin: 50% 88%;
+
+    opacity: 0;
+
+    filter:
+        drop-shadow(0 0 5px rgba(255,130,181,0.25));
+}
+
+
+/* 🌷 Petal timing */
+
+.flower span:nth-child(1) {
+    animation:
+        petalTop 3.2s cubic-bezier(0.22, 1, 0.36, 1)
+        0.55s forwards;
+}
+
+.flower span:nth-child(2) {
+    animation:
+        petalRightTop 3.2s cubic-bezier(0.22, 1, 0.36, 1)
+        0.75s forwards;
+}
+
+.flower span:nth-child(3) {
+    animation:
+        petalRightBottom 3.2s cubic-bezier(0.22, 1, 0.36, 1)
+        0.95s forwards;
+}
+
+.flower span:nth-child(4) {
+    animation:
+        petalLeftBottom 3.2s cubic-bezier(0.22, 1, 0.36, 1)
+        1.15s forwards;
+}
+
+.flower span:nth-child(5) {
+    animation:
+        petalLeftTop 3.2s cubic-bezier(0.22, 1, 0.36, 1)
+        1.35s forwards;
+}
+
+
+/* 🌼 Center */
+
+.flower-center {
+    position: absolute;
+
+    width: 48px;
+    height: 48px;
+
+    left: 71px;
+    top: 72px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #fff4a8,
+            #ffd45c 45%,
+            #ffb83d 100%
+        );
+
+    z-index: 10;
+
+    opacity: 0;
+
+    transform: scale(0.2);
+
+    box-shadow:
+        0 0 8px #ffd45c,
+        0 0 20px rgba(255,210,80,0.75),
+        0 0 45px rgba(255,180,80,0.5);
+
+    animation:
+        centerBloom 1.5s ease-out 2.4s forwards,
+        centerGlow 3s ease-in-out 4s infinite;
+}
+
+
+/* ✨ Text */
+
+.flower-text {
+    position: relative;
+
+    z-index: 20;
+
+    width: 90%;
+    max-width: 700px;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transform: translateY(18px);
+
+    animation:
+        textReveal 1.4s ease-out 3.2s forwards;
+}
+
+.flower-text h1 {
+    margin: 0 0 15px;
+
+    font-size: 48px;
+
+    text-shadow:
+        0 0 8px rgba(255,130,181,0.35),
+        0 0 20px rgba(255,180,210,0.35);
+}
+
+.flower-text p {
+    margin: 0;
+
+    color: #444;
+
+    font-size: 24px;
+
+    line-height: 1.5;
+}
+
+
+/* 🔘 Navigation */
+
+.flower-navigation {
+    position: relative;
+
+    z-index: 30;
+
+    margin-top: -20px;
+
+    opacity: 0;
+
+    animation:
+        navigationReveal 1s ease-out 4s forwards;
+}
+
+
+/* =========================================
+   🌸 BLOOM
+   ========================================= */
+
+@keyframes flowerBloom {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.15);
+        filter: blur(8px);
+    }
+
+    35% {
+        opacity: 1;
+        transform: scale(0.55);
+        filter: blur(2px);
+    }
+
+    70% {
+        transform: scale(1.04);
+        filter: blur(0);
+    }
+
+    85% {
+        transform: scale(0.98);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+
+}
+
+
+/* =========================================
+   🌷 PETAL OPENING
+   ========================================= */
+
+@keyframes petalTop {
+
+    0% {
+        opacity: 0;
+        transform:
+            rotate(0deg)
+            translateY(5px)
+            scale(0.12);
+    }
+
+    55% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+            rotate(0deg)
+            translateY(-34px)
+            scale(1);
+    }
+
+}
+
+@keyframes petalRightTop {
+
+    0% {
+        opacity: 0;
+        transform:
+            rotate(0deg)
+            translateY(5px)
+            scale(0.12);
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+            rotate(72deg)
+            translateY(-34px)
+            scale(1);
+    }
+
+}
+
+@keyframes petalRightBottom {
+
+    0% {
+        opacity: 0;
+        transform:
+            rotate(0deg)
+            translateY(5px)
+            scale(0.12);
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+            rotate(144deg)
+            translateY(-34px)
+            scale(1);
+    }
+
+}
+
+@keyframes petalLeftBottom {
+
+    0% {
+        opacity: 0;
+        transform:
+            rotate(0deg)
+            translateY(5px)
+            scale(0.12);
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+            rotate(216deg)
+            translateY(-34px)
+            scale(1);
+    }
+
+}
+
+@keyframes petalLeftTop {
+
+    0% {
+        opacity: 0;
+        transform:
+            rotate(0deg)
+            translateY(5px)
+            scale(0.12);
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+            rotate(288deg)
+            translateY(-34px)
+            scale(1);
+    }
+
+}
+
+
+/* =========================================
+   ✨ GLOW
+   ========================================= */
+
+@keyframes bloomGlow {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.35);
+    }
+
+    45% {
+        opacity: 0.55;
+        transform: scale(0.8);
+    }
+
+    100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+
+}
+
+@keyframes glowBreathing {
+
+    0% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+
+    100% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+
+}
+
+@keyframes centerBloom {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+@keyframes centerGlow {
+
+    0% {
+        filter:
+            drop-shadow(0 0 5px #ffd45c);
+        transform: scale(1);
+    }
+
+    50% {
+        filter:
+            drop-shadow(0 0 18px #ffd45c)
+            drop-shadow(0 0 35px rgba(255,180,80,0.65));
+        transform: scale(1.08);
+    }
+
+    100% {
+        filter:
+            drop-shadow(0 0 5px #ffd45c);
+        transform: scale(1);
+    }
+
+}
+
+
+/* =========================================
+   💌 REVEALS
+   ========================================= */
+
+@keyframes textReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes navigationReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   📱 FLOWER MOBILE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .flower-page {
+        padding-top: 15px;
+    }
+
+    .flower-scene {
+        min-height: 500px;
+    }
+
+    .flower {
+        transform: scale(0.15);
+    }
+
+    .flower-text h1 {
+        font-size: 40px;
+    }
+
+    .flower-text p {
+        font-size: 20px;
+    }
+
+    .flower-navigation {
+        margin-top: -10px;
+    }
+
+}
+
+
+
+/* =========================================================
+   🌹 WISHBOX RIN — MAGICAL LAYERED ROSE
+   ========================================================= */
+
+.flower-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding-top: 10px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 42%,
+            rgba(255, 185, 220, 0.55),
+            rgba(255, 238, 246, 0.8) 38%,
+            #ffeef5 75%
+        );
+}
+
+
+/* =========================================================
+   🌸 SCENE
+   ========================================================= */
+
+.flower-scene {
+    position: relative;
+
+    width: 100%;
+    min-height: 570px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =========================================================
+   ✨ MAGICAL AURA
+   ========================================================= */
+
+.flower-glow {
+    position: absolute;
+
+    width: 360px;
+    height: 360px;
+
+    left: 50%;
+    top: 39%;
+
+    transform: translate(-50%, -50%) scale(0.2);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 105, 175, 0.45),
+            rgba(255, 165, 210, 0.3) 30%,
+            rgba(255, 210, 230, 0.18) 52%,
+            transparent 72%
+        );
+
+    filter: blur(25px);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    animation:
+        roseAura 3.8s ease-out forwards,
+        roseAuraPulse 4s ease-in-out 3.8s infinite;
+}
+
+
+/* =========================================================
+   🌹 ROSE CONTAINER
+   ========================================================= */
+
+.flower-page .flower {
+    position: relative;
+
+    width: 280px;
+    height: 280px;
+
+    margin: 0 0 28px 0;
+
+    flex-shrink: 0;
+
+    transform: scale(0.05);
+    opacity: 0;
+
+    animation:
+        roseEntrance 2s
+        cubic-bezier(0.16, 1, 0.3, 1)
+        forwards;
+}
+
+
+/* =========================================================
+   🌷 ALL PETALS
+   ========================================================= */
+
+.flower-page .flower .petal {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform-origin: 50% 100%;
+
+    border-radius:
+        58% 58%
+        48% 48%
+        42% 42%;
+
+    opacity: 0;
+
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 22%,
+            rgba(255,255,255,0.7) 0%,
+            rgba(255,205,225,0.8) 18%,
+            #ff9cc4 43%,
+            #ff619f 72%,
+            #ed3f83 100%
+        );
+
+    border: 1px solid rgba(255,255,255,0.25);
+
+    box-shadow:
+        inset 0 8px 16px rgba(255,255,255,0.35),
+        inset 0 -12px 20px rgba(190,30,100,0.12),
+        0 0 12px rgba(255,90,160,0.25);
+
+    filter:
+        drop-shadow(0 0 5px rgba(255,100,170,0.22));
+
+    transform:
+        translate(-50%, -100%)
+        rotate(var(--r))
+        translateY(0)
+        scale(0.05);
+}
+
+
+/* =========================================================
+   🌹 OUTER PETALS
+   ========================================================= */
+
+.flower-page .flower .petal.outer {
+    width: 105px;
+    height: 145px;
+
+    margin-left: -52.5px;
+    margin-top: -145px;
+
+    z-index: 1;
+
+    animation:
+        outerRosePetal 2.8s
+        cubic-bezier(0.16, 1, 0.3, 1)
+        forwards;
+}
+
+
+/* =========================================================
+   🌷 MIDDLE PETALS
+   ========================================================= */
+
+.flower-page .flower .petal.middle {
+    width: 91px;
+    height: 132px;
+
+    margin-left: -45.5px;
+    margin-top: -132px;
+
+    z-index: 5;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            #ffe5ef 0%,
+            #ffb3d1 22%,
+            #ff78ad 55%,
+            #f34b91 100%
+        );
+
+    animation:
+        middleRosePetal 2.5s
+        cubic-bezier(0.16, 1, 0.3, 1)
+        forwards;
+}
+
+
+/* =========================================================
+   🌸 INNER PETALS
+   ========================================================= */
+
+.flower-page .flower .petal.inner {
+    width: 73px;
+    height: 108px;
+
+    margin-left: -36.5px;
+    margin-top: -108px;
+
+    z-index: 10;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 18%,
+            #fff0f6 0%,
+            #ffc5dc 24%,
+            #ff8db9 58%,
+            #ef528f 100%
+        );
+
+    animation:
+        innerRosePetal 2.2s
+        cubic-bezier(0.16, 1, 0.3, 1)
+        forwards;
+}
+
+
+/* =========================================================
+   🌼 PERFECT CENTER
+   ========================================================= */
+
+.flower-page .flower .flower-center {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 58px;
+    height: 58px;
+
+    margin: 0;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0);
+
+    border-radius: 50%;
+
+    z-index: 30;
+
+    opacity: 0;
+
+    background:
+        radial-gradient(
+            circle at 35% 28%,
+            #fffbd5 0%,
+            #ffe96d 30%,
+            #ffc83d 63%,
+            #ff9e2c 100%
+        );
+
+    box-shadow:
+        0 0 8px #fff5a8,
+        0 0 22px #ffd75c,
+        0 0 45px rgba(255,190,50,0.85),
+        0 0 80px rgba(255,150,60,0.35);
+
+    animation:
+        roseCenter 1.4s
+        cubic-bezier(0.16, 1, 0.3, 1)
+        2.25s forwards,
+
+        centerBreath 3s
+        ease-in-out
+        3.7s infinite;
+}
+
+
+/* =========================================================
+   ✨ CENTER LIGHT
+   ========================================================= */
+
+.flower-page .center-light {
+    position: absolute;
+
+    width: 15px;
+    height: 15px;
+
+    left: 22%;
+    top: 20%;
+
+    border-radius: 50%;
+
+    background: white;
+
+    filter: blur(2px);
+
+    box-shadow:
+        0 0 8px white,
+        0 0 16px #fff2a0;
+}
+
+
+/* =========================================================
+   ✦ SPARKLE FIELD
+   ========================================================= */
+
+.flower-sparkles {
+    position: absolute;
+
+    left: 50%;
+    top: 39%;
+
+    width: 360px;
+    height: 360px;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0.2);
+
+    z-index: 40;
+
+    pointer-events: none;
+
+    color: #fff;
+
+    font-size: 25px;
+
+    text-shadow:
+        0 0 6px white,
+        0 0 14px #ff83b8,
+        0 0 28px #ffafd1;
+
+    opacity: 0;
+
+    animation:
+        sparkleExplosion 2.5s
+        ease-out
+        1.7s forwards;
+}
+
+
+/* Individual sparkle positions */
+
+.flower-sparkles span {
+    position: absolute;
+}
+
+.flower-sparkles span:nth-child(1) {
+    left: 8%;
+    top: 30%;
+}
+
+.flower-sparkles span:nth-child(2) {
+    right: 10%;
+    top: 18%;
+}
+
+.flower-sparkles span:nth-child(3) {
+    left: 18%;
+    bottom: 18%;
+}
+
+.flower-sparkles span:nth-child(4) {
+    right: 15%;
+    bottom: 25%;
+}
+
+.flower-sparkles span:nth-child(5) {
+    left: 45%;
+    top: 5%;
+}
+
+.flower-sparkles span:nth-child(6) {
+    right: 43%;
+    bottom: 4%;
+}
+
+
+/* =========================================================
+   💫 TEXT
+   ========================================================= */
+
+.flower-page .flower-text {
+    position: relative;
+
+    z-index: 50;
+
+    width: 90%;
+    max-width: 700px;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    animation:
+        roseTextReveal 1.4s
+        ease-out
+        3.2s forwards;
+}
+
+
+.flower-page .flower-text h1 {
+    margin: 0 0 12px;
+
+    font-size: 46px;
+
+    color: #ff6ca7;
+
+    text-shadow:
+        0 0 8px rgba(255,120,180,0.4),
+        0 0 22px rgba(255,150,200,0.45);
+}
+
+
+.flower-page .flower-text p {
+    margin: 0;
+
+    color: #444;
+
+    font-size: 23px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   🔘 BUTTON
+   ========================================================= */
+
+.flower-page .flower-navigation {
+    position: relative;
+
+    z-index: 60;
+
+    margin-top: -8px;
+
+    opacity: 0;
+
+    animation:
+        roseButtonReveal 1.2s
+        ease-out
+        3.9s forwards;
+}
+
+
+/* =========================================================
+   🌹 OUTER PETAL ANIMATION
+   ========================================================= */
+
+@keyframes outerRosePetal {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            translateY(0)
+            scale(0.05);
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    72% {
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            translateY(-55px)
+            scale(1.08);
+    }
+
+    88% {
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            translateY(-55px)
+            scale(0.96);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            translateY(-55px)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   🌷 MIDDLE PETAL ANIMATION
+   ========================================================= */
+
+@keyframes middleRosePetal {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            translateY(0)
+            scale(0.05);
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    75% {
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            translateY(-38px)
+            scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            translateY(-38px)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   🌸 INNER PETAL ANIMATION
+   ========================================================= */
+
+@keyframes innerRosePetal {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            translateY(0)
+            scale(0.05);
+    }
+
+    45% {
+        opacity: 1;
+    }
+
+    75% {
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            translateY(-24px)
+            scale(1.1);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            translateY(-24px)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   🌼 CENTER
+   ========================================================= */
+
+@keyframes roseCenter {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0);
+    }
+
+    65% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1.22);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+}
+
+
+@keyframes centerBreath {
+
+    0% {
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translate(-50%, -50%)
+            scale(1.08);
+    }
+
+    100% {
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   ✨ AURA
+   ========================================================= */
+
+@keyframes roseAura {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0.2);
+    }
+
+    45% {
+        opacity: 0.65;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0.75);
+    }
+
+    100% {
+        opacity: 0.85;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+}
+
+
+@keyframes roseAuraPulse {
+
+    0% {
+        opacity: 0.65;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+
+    50% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1.12);
+    }
+
+    100% {
+        opacity: 0.65;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   ✦ SPARKLE EXPLOSION
+   ========================================================= */
+
+@keyframes sparkleExplosion {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0.15)
+            rotate(-15deg);
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1)
+            rotate(5deg);
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1.3)
+            rotate(12deg);
+    }
+}
+
+
+/* =========================================================
+   💌 TEXT REVEAL
+   ========================================================= */
+
+@keyframes roseTextReveal {
+
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(7px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+
+/* =========================================================
+   🔘 BUTTON REVEAL
+   ========================================================= */
+
+@keyframes roseButtonReveal {
+
+    0% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   📱 MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .flower-scene {
+        min-height: 550px;
+    }
+
+    .flower-page .flower {
+        width: 270px;
+        height: 270px;
+    }
+
+    .flower-page .flower-text p {
+        font-size: 20px;
+    }
+
+    .flower-page .flower-text h1 {
+        font-size: 42px;
+    }
+
+    .flower-glow {
+        width: 330px;
+        height: 330px;
+    }
+}
+
+
+
+/* =========================================================
+   🌹 FINAL FLOWER PAGE POSITION FIX
+   ========================================================= */
+
+.flower-page {
+    padding-top: 0;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.flower-page .flower-scene {
+    min-height: 0;
+    height: 570px;
+    display: flex;
+    justify-content: center;
+}
+
+.flower-page .flower {
+    margin-bottom: 18px;
+}
+
+.flower-page .flower-text {
+    margin-top: 0;
+}
+
+.flower-page .flower-navigation {
+    margin-top: 0;
+    padding-bottom: 25px;
+}
+
+
+/* =========================================================
+   🌹 MISSING ROSE ENTRANCE
+   ========================================================= */
+
+@keyframes roseEntrance {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            scale(0.05)
+            rotate(-12deg);
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    70% {
+        transform:
+            scale(1.08)
+            rotate(3deg);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            scale(1)
+            rotate(0deg);
+    }
+}
+
+
+
+
+
+/* =========================================================
+   🌸 WISHBOX RIN — FINAL MAGICAL BLOOM FLOWER
+   ========================================================= */
+
+.flower-page .flower {
+    position: relative !important;
+    width: 320px !important;
+    height: 320px !important;
+    margin: 0 0 35px 0 !important;
+    flex-shrink: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+}
+
+
+/* =========================
+   🌸 PETAL BASE
+   ========================= */
+
+.flower-page .flower .petal {
+    position: absolute !important;
+
+    left: 50% !important;
+    top: 50% !important;
+
+    box-sizing: border-box !important;
+
+    margin: 0 !important;
+
+    border: 2px solid rgba(255,255,255,0.35) !important;
+
+    border-radius:
+        60% 60% 48% 48% /
+        72% 72% 38% 38% !important;
+
+    transform-origin: 50% 100% !important;
+
+    opacity: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 45% 25%,
+            #fff7fb 0%,
+            #ffd3e5 15%,
+            #ff9fc8 42%,
+            #ff5c9f 72%,
+            #e92f78 100%
+        ) !important;
+
+    box-shadow:
+        inset 0 8px 15px rgba(255,255,255,0.5),
+        inset 0 -12px 20px rgba(190,20,90,0.15),
+        0 0 12px rgba(255,80,160,0.45),
+        0 0 28px rgba(255,100,180,0.25) !important;
+
+    filter:
+        drop-shadow(0 0 8px rgba(255,100,180,0.35)) !important;
+
+    z-index: 5 !important;
+}
+
+
+/* =========================
+   🌷 OUTER PETALS
+   ========================= */
+
+.flower-page .flower .petal.outer {
+    width: 125px !important;
+    height: 175px !important;
+
+    margin-left: -62.5px !important;
+    margin-top: -175px !important;
+
+    z-index: 3 !important;
+
+    animation:
+        outerBloom 2.2s
+        cubic-bezier(0.16, 1, 0.3, 1)
+        forwards !important;
+}
+
+
+/* =========================
+   🌺 MIDDLE PETALS
+   ========================= */
+
+.flower-page .flower .petal.middle {
+    width: 105px !important;
+    height: 150px !important;
+
+    margin-left: -52.5px !important;
+    margin-top: -150px !important;
+
+    z-index: 8 !important;
+
+    background:
+        radial-gradient(
+            ellipse at 45% 22%,
+            #fff8fc 0%,
+            #ffd0e3 18%,
+            #ff91bd 48%,
+            #f84f91 78%,
+            #df286f 100%
+        ) !important;
+
+    animation:
+        middleBloom 2s
+        cubic-bezier(0.16, 1, 0.3, 1)
+        0.35s forwards !important;
+}
+
+
+/* =========================
+   🌸 INNER PETALS
+   ========================= */
+
+.flower-page .flower .petal.inner {
+    width: 82px !important;
+    height: 120px !important;
+
+    margin-left: -41px !important;
+    margin-top: -120px !important;
+
+    z-index: 12 !important;
+
+    background:
+        radial-gradient(
+            ellipse at 45% 20%,
+            #ffffff 0%,
+            #ffe6f1 20%,
+            #ffacd0 50%,
+            #f85b9b 82%,
+            #df3479 100%
+        ) !important;
+
+    animation:
+        innerBloom 1.8s
+        cubic-bezier(0.16, 1, 0.3, 1)
+        0.75s forwards !important;
+}
+
+
+/* =========================
+   ✨ GLOWING CENTER
+   ========================= */
+
+.flower-page .flower .flower-center {
+    position: absolute !important;
+
+    left: 50% !important;
+    top: 50% !important;
+
+    width: 65px !important;
+    height: 65px !important;
+
+    margin: 0 !important;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0);
+
+    border-radius: 50% !important;
+
+    opacity: 0;
+
+    z-index: 30 !important;
+
+    background:
+        radial-gradient(
+            circle at 35% 28%,
+            #ffffff 0%,
+            #fffbd0 12%,
+            #ffe86b 38%,
+            #ffc52f 68%,
+            #ff9d22 100%
+        ) !important;
+
+    box-shadow:
+        0 0 12px #fff9b0,
+        0 0 30px #ffe066,
+        0 0 60px rgba(255,190,40,0.9),
+        0 0 110px rgba(255,120,50,0.5) !important;
+
+    animation:
+        centerBloom 1.4s
+        cubic-bezier(0.16, 1, 0.3, 1)
+        1.25s forwards !important;
+}
+
+
+/* =========================
+   ✨ CENTER HIGHLIGHT
+   ========================= */
+
+.flower-page .flower .center-light {
+    position: absolute !important;
+
+    width: 17px !important;
+    height: 17px !important;
+
+    left: 22% !important;
+    top: 18% !important;
+
+    border-radius: 50% !important;
+
+    background: white !important;
+
+    filter: blur(2px) !important;
+
+    box-shadow:
+        0 0 10px white,
+        0 0 22px #fff6ae !important;
+}
+
+
+/* =========================================================
+   🌸 BLOOM ANIMATIONS
+   ========================================================= */
+
+@keyframes outerBloom {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            scale(0.08);
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    70% {
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            scale(1.12);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            scale(1);
+    }
+}
+
+
+@keyframes middleBloom {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            scale(0.05);
+    }
+
+    45% {
+        opacity: 1;
+    }
+
+    75% {
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            scale(1.12);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            scale(1);
+    }
+}
+
+
+@keyframes innerBloom {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            scale(0.05);
+    }
+
+    45% {
+        opacity: 1;
+    }
+
+    75% {
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            scale(1.15);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -100%)
+            rotate(var(--r))
+            scale(1);
+    }
+}
+
+
+@keyframes centerBloom {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0);
+    }
+
+    65% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1.18);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+}
+
+
+/* =========================
+   ✨ FLOWER AURA
+   ========================= */
+
+.flower-page .flower-glow {
+    position: absolute !important;
+
+    left: 50% !important;
+    top: 38% !important;
+
+    width: 430px !important;
+    height: 430px !important;
+
+    transform: translate(-50%, -50%) !important;
+
+    border-radius: 50% !important;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,90,170,0.5) 0%,
+            rgba(255,140,195,0.35) 30%,
+            rgba(255,190,220,0.18) 52%,
+            transparent 72%
+        ) !important;
+
+    filter: blur(28px) !important;
+
+    opacity: 0;
+
+    z-index: 0 !important;
+
+    animation:
+        auraBloom 3s ease-out forwards !important;
+}
+
+
+@keyframes auraBloom {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    100% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1.08);
+    }
+}
+
+
+/* =========================
+   ✨ SPARKLES
+   ========================= */
+
+.flower-page .flower-sparkles {
+    z-index: 40 !important;
+}
+
+
+/* =========================
+   📱 MOBILE
+   ========================= */
+
+@media (max-width: 600px) {
+
+    .flower-page .flower {
+        width: 300px !important;
+        height: 300px !important;
+        margin-bottom: 25px !important;
+    }
+
+    .flower-page .flower .petal.outer {
+        width: 112px !important;
+        height: 158px !important;
+
+        margin-left: -56px !important;
+        margin-top: -158px !important;
+    }
+
+    .flower-page .flower .petal.middle {
+        width: 94px !important;
+        height: 135px !important;
+
+        margin-left: -47px !important;
+        margin-top: -135px !important;
+    }
+
+    .flower-page .flower .petal.inner {
+        width: 74px !important;
+        height: 108px !important;
+
+        margin-left: -37px !important;
+        margin-top: -108px !important;
+    }
+
+    .flower-page .flower .flower-center {
+        width: 58px !important;
+        height: 58px !important;
+    }
+}
+
+
+

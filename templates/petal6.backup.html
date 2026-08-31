@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Few Little Gifts 🌸</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        /* =========================
+           GIFT GALLERY
+           ========================= */
+
+        .gift-gallery {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+
+            gap: 25px;
+
+            width: 95%;
+            max-width: 1000px;
+
+            margin: 30px auto;
+        }
+
+
+        .gift {
+            background: rgba(255, 255, 255, 0.88);
+
+            border-radius: 22px;
+
+            padding: 18px;
+
+            box-shadow:
+                0 8px 25px rgba(255, 100, 160, 0.18);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+
+        .gift:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 14px 35px rgba(255, 100, 160, 0.28);
+        }
+
+
+        /* =========================
+           IMAGE PREVIEW
+           ========================= */
+
+        .gift-image {
+            width: 100%;
+            height: 230px;
+
+            object-fit: cover;
+
+            border-radius: 16px;
+
+            cursor: pointer;
+
+            display: block;
+
+            transition:
+                transform 0.25s ease;
+        }
+
+
+        .gift-image:hover {
+            transform: scale(1.02);
+        }
+
+
+        /* =========================
+           DOWNLOAD BUTTON
+           ========================= */
+
+        .download-button {
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 12px 22px;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff6fa5,
+                    #ff9fc3
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 16px;
+
+            box-shadow:
+                0 5px 15px
+                rgba(255, 80, 150, 0.25);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .download-button:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 22px
+                rgba(255, 80, 150, 0.35);
+        }
+
+
+        /* =========================
+           PDF GIFT
+           ========================= */
+
+        .pdf-preview {
+
+            width: 100%;
+
+            min-height: 230px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 16px;
+
+            cursor: pointer;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff0f5,
+                    #ffe1ec
+                );
+
+            font-size: 70px;
+
+            transition:
+                transform 0.25s ease;
+        }
+
+
+        .pdf-preview:hover {
+            transform: scale(1.02);
+        }
+
+
+        .pdf-preview span {
+
+            font-size: 18px;
+
+            margin-top: 15px;
+
+            color: #d93c7a;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           IMAGE LIGHTBOX
+           ========================= */
+
+        .image-lightbox {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(0, 0, 0, 0.92);
+
+            z-index: 9999;
+
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        .image-lightbox.active {
+            display: flex;
+        }
+
+
+        .lightbox-image {
+
+            max-width: 90%;
+            max-height: 85vh;
+
+            object-fit: contain;
+
+            border-radius: 10px;
+
+            user-select: none;
+        }
+
+
+        /* =========================
+           LIGHTBOX CLOSE
+           ========================= */
+
+        .lightbox-close {
+
+            position: absolute;
+
+            top: 20px;
+            right: 25px;
+
+            background: none;
+
+            border: none;
+
+            color: white;
+
+            font-size: 45px;
+
+            cursor: pointer;
+
+            z-index: 10000;
+        }
+
+
+        /* =========================
+           PREVIOUS / NEXT
+           ========================= */
+
+        .lightbox-prev,
+        .lightbox-next {
+
+            position: absolute;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            border: none;
+
+            background:
+                rgba(255, 255, 255, 0.15);
+
+            color: white;
+
+            width: 55px;
+            height: 70px;
+
+            border-radius: 15px;
+
+            font-size: 40px;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s ease;
+        }
+
+
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+
+            background:
+                rgba(255, 255, 255, 0.3);
+        }
+
+
+        .lightbox-prev {
+            left: 15px;
+        }
+
+
+        .lightbox-next {
+            right: 15px;
+        }
+
+
+        /* =========================
+           MOBILE
+           ========================= */
+
+        @media (max-width: 600px) {
+
+            .gift-gallery {
+
+                grid-template-columns: 1fr;
+
+                width: 90%;
+            }
+
+
+            .gift-image {
+                height: 260px;
+            }
+
+
+            .lightbox-prev,
+            .lightbox-next {
+
+                width: 45px;
+                height: 60px;
+
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="card">
+
+    <h1>🎁 A Few Little Gifts 🌸</h1>
+
+    <p>
+        I wanted to leave a few little things here for you.
+        <br>
+        Nothing complicated... just some things I thought
+        you might like. ✨
+    </p>
+
+
+    <!-- =========================
+         GIFT GALLERY
+         ========================= -->
+
+    <div class="gift-gallery">
+
+
+        <!-- GIFT 1 -->
+
+        <div class="gift">
+
+            <h2>Gift 1 🎀</h2>
+
+            <p>Something special for you ✨</p>
+
+            <img
+                src="{{ url_for('static', filename='gifts/gift1.png') }}"
+                class="gift-image"
+                alt="Gift 1"
+                onclick="openLightbox(0)"
+            >
+
+            <a
+                href="{{ url_for('static', filename='gifts/gift1.png') }}"
+                download="gift1.png"
+                class="download-button"
+            >
+                Download Gift ⬇️
+            </a>
+
+        </div>
+
+
+        <!-- GIFT 2 -->
+
+        <div class="gift">
+
+            <h2>Gift 2 🎀</h2>
+
+            <p>A little surprise ✨</p>
+
+            <img
+                src="{{ url_for('static', filename='gifts/gift2.png') }}"
+                class="gift-image"
+                alt="Gift 2"
+                onclick="openLightbox(1)"
+            >
+
+            <a
+                href="{{ url_for('static', filename='gifts/gift2.png') }}"
+                download="gift2.png"
+                class="download-button"
+            >
+                Download Gift ⬇️
+            </a>
+
+        </div>
+
+
+        <!-- GIFT 3 -->
+
+        <div class="gift">
+
+            <h2>Gift 3 🎀</h2>
+
+            <p>Just for you 🌸</p>
+
+            <img
+                src="{{ url_for('static', filename='gifts/gift3.png') }}"
+                class="gift-image"
+                alt="Gift 3"
+                onclick="openLightbox(2)"
+            >
+
+            <a
+                href="{{ url_for('static', filename='gifts/gift3.png') }}"
+                download="gift3.png"
+                class="download-button"
+            >
+                Download Gift ⬇️
+            </a>
+
+        </div>
+
+
+        <!-- GIFT 4 -->
+
+        <div class="gift">
+
+            <h2>Gift 4 🎀</h2>
+
+            <p>A small memory ✨</p>
+
+            <img
+                src="{{ url_for('static', filename='gifts/gift4.png') }}"
+                class="gift-image"
+                alt="Gift 4"
+                onclick="openLightbox(3)"
+            >
+
+            <a
+                href="{{ url_for('static', filename='gifts/gift4.png') }}"
+                download="gift4.png"
+                class="download-button"
+            >
+                Download Gift ⬇️
+            </a>
+
+        </div>
+
+
+        <!-- GIFT 5 -->
+
+        <div class="gift">
+
+            <h2>Gift 5 🎀</h2>
+
+            <p>Another little surprise 🌷</p>
+
+            <img
+                src="{{ url_for('static', filename='gifts/gift5.png') }}"
+                class="gift-image"
+                alt="Gift 5"
+                onclick="openLightbox(4)"
+            >
+
+            <a
+                href="{{ url_for('static', filename='gifts/gift5.png') }}"
+                download="gift5.png"
+                class="download-button"
+            >
+                Download Gift ⬇️
+            </a>
+
+        </div>
+
+
+        <!-- GIFT 6 -->
+
+        <div class="gift">
+
+            <h2>Gift 6 🎀</h2>
+
+            <p>Something I wanted you to see ✨</p>
+
+            <img
+                src="{{ url_for('static', filename='gifts/gift6.png') }}"
+                class="gift-image"
+                alt="Gift 6"
+                onclick="openLightbox(5)"
+            >
+
+            <a
+                href="{{ url_for('static', filename='gifts/gift6.png') }}"
+                download="gift6.png"
+                class="download-button"
+            >
+                Download Gift ⬇️
+            </a>
+
+        </div>
+
+
+        <!-- GIFT 7 -->
+
+        <div class="gift">
+
+            <h2>Gift 7 🎀</h2>
+
+            <p>A little something 🌸</p>
+
+            <img
+                src="{{ url_for('static', filename='gifts/gift7.png') }}"
+                class="gift-image"
+                alt="Gift 7"
+                onclick="openLightbox(6)"
+            >
+
+            <a
+                href="{{ url_for('static', filename='gifts/gift7.png') }}"
+                download="gift7.png"
+                class="download-button"
+            >
+                Download Gift ⬇️
+            </a>
+
+        </div>
+
+
+        <!-- GIFT 8 -->
+
+        <div class="gift">
+
+            <h2>Gift 8 🎀</h2>
+
+            <p>A surprise waiting here 🎁</p>
+
+            <img
+                src="{{ url_for('static', filename='gifts/gift8.png') }}"
+                class="gift-image"
+                alt="Gift 8"
+                onclick="openLightbox(7)"
+            >
+
+            <a
+                href="{{ url_for('static', filename='gifts/gift8.png') }}"
+                download="gift8.png"
+                class="download-button"
+            >
+                Download Gift ⬇️
+            </a>
+
+        </div>
+
+
+        <!-- GIFT 9 -->
+
+        <div class="gift">
+
+            <h2>Gift 9 🎀</h2>
+
+            <p>One more little thing ✨</p>
+
+            <img
+                src="{{ url_for('static', filename='gifts/gift9.png') }}"
+                class="gift-image"
+                alt="Gift 9"
+                onclick="openLightbox(8)"
+            >
+
+            <a
+                href="{{ url_for('static', filename='gifts/gift9.png') }}"
+                download="gift9.png"
+                class="download-button"
+            >
+                Download Gift ⬇️
+            </a>
+
+        </div>
+
+
+        <!-- GIFT 10 PDF -->
+
+        <div class="gift">
+
+            <h2>Gift 10 🎀</h2>
+
+            <p>A special document for you 📄</p>
+
+            <div
+                class="pdf-preview"
+                onclick="window.open('{{ url_for('static', filename='gifts/gifts pdf.pdf') }}', '_blank')"
+            >
+
+                📄
+
+                <span>Tap to Open PDF</span>
+
+            </div>
+
+
+            <a
+                href="{{ url_for('static', filename='gifts/gifts pdf.pdf') }}"
+                download="gifts.pdf"
+                class="download-button"
+            >
+                Download Gift ⬇️
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================
+         NAVIGATION
+         ========================= -->
+
+    <br>
+
+    <div class="page-navigation">
+
+        <a href="/petal5">
+            <button>Previous Page 🔙</button>
+        </a>
+
+        <a href="/petal7">
+            <button>Continue ✨</button>
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     IMAGE LIGHTBOX
+     ========================= -->
+
+<div
+    id="imageLightbox"
+    class="image-lightbox"
+>
+
+    <button
+        class="lightbox-close"
+        onclick="closeLightbox()"
+    >
+        ×
+    </button>
+
+
+    <button
+        class="lightbox-prev"
+        onclick="previousImage()"
+    >
+        ❮
+    </button>
+
+
+    <img
+        id="lightboxImage"
+        class="lightbox-image"
+        src=""
+        alt="Gift Preview"
+    >
+
+
+    <button
+        class="lightbox-next"
+        onclick="nextImage()"
+    >
+        ❯
+    </button>
+
+</div>
+
+
+<!-- 🎵 PAGE SWITCHING SOUND -->
+
+<audio id="pageSound" preload="auto">
+
+    <source
+        src="{{ url_for('static', filename='sounds/page-switch.mp3') }}"
+        type="audio/mpeg"
+    >
+
+</audio>
+
+
+<!-- =========================
+     SCRIPTS
+     ========================= -->
+
+<script>
+
+    const giftImages = [
+
+        "{{ url_for('static', filename='gifts/gift1.png') }}",
+        "{{ url_for('static', filename='gifts/gift2.png') }}",
+        "{{ url_for('static', filename='gifts/gift3.png') }}",
+        "{{ url_for('static', filename='gifts/gift4.png') }}",
+        "{{ url_for('static', filename='gifts/gift5.png') }}",
+        "{{ url_for('static', filename='gifts/gift6.png') }}",
+        "{{ url_for('static', filename='gifts/gift7.png') }}",
+        "{{ url_for('static', filename='gifts/gift8.png') }}",
+        "{{ url_for('static', filename='gifts/gift9.png') }}"
+
+    ];
+
+
+    let currentImageIndex = 0;
+
+
+    function openLightbox(index) {
+
+        currentImageIndex = index;
+
+        document.getElementById(
+            "imageLightbox"
+        ).classList.add("active");
+
+
+        document.getElementById(
+            "lightboxImage"
+        ).src = giftImages[currentImageIndex];
+
+    }
+
+
+    function closeLightbox() {
+
+        document.getElementById(
+            "imageLightbox"
+        ).classList.remove("active");
+
+    }
+
+
+    function nextImage() {
+
+        currentImageIndex++;
+
+        if (
+            currentImageIndex >= giftImages.length
+        ) {
+            currentImageIndex = 0;
+        }
+
+
+        document.getElementById(
+            "lightboxImage"
+        ).src = giftImages[currentImageIndex];
+
+    }
+
+
+    function previousImage() {
+
+        currentImageIndex--;
+
+        if (
+            currentImageIndex < 0
+        ) {
+            currentImageIndex =
+                giftImages.length - 1;
+        }
+
+
+        document.getElementById(
+            "lightboxImage"
+        ).src = giftImages[currentImageIndex];
+
+    }
+
+
+    /* Close preview when clicking outside image */
+
+    document.getElementById(
+        "imageLightbox"
+    ).addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                event.target === this
+            ) {
+                closeLightbox();
+            }
+
+        }
+    );
+
+
+    /* Keyboard navigation */
+
+    document.addEventListener(
+        "keydown",
+        function(event) {
+
+            const lightbox =
+                document.getElementById(
+                    "imageLightbox"
+                );
+
+
+            if (
+                !lightbox.classList.contains(
+                    "active"
+                )
+            ) {
+                return;
+            }
+
+
+            if (
+                event.key === "ArrowRight"
+            ) {
+                nextImage();
+            }
+
+
+            if (
+                event.key === "ArrowLeft"
+            ) {
+                previousImage();
+            }
+
+
+            if (
+                event.key === "Escape"
+            ) {
+                closeLightbox();
+            }
+
+        }
+    );
+
+</script>
+
+
+<script
+    src="{{ url_for('static', filename='js/script.js') }}"
+></script>
+
+
+</body>
+
+</html>

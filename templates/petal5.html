@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <title>Petal 5 🌸</title>
+
+</head>
+
+
+<body>
+
+
+<div class="card">
+
+    <h1>Smiles And Memories✨</h1>
+
+    <p>
+        Every picture tells a little story. Some brings a smile,
+        Some become precious memories, and some quietly reminds us
+        of beautiful moments.
+        I hope this little gifts become one more happy memory for you. 🌸
+    </p>
+
+
+    <br>
+
+
+    <h2>Memory Album 📸</h2>
+
+
+    <!-- MEMORY PHOTOS -->
+
+    <div class="memory-album">
+
+
+        <!-- MEMORY 1 -->
+
+        <button
+            class="memory-photo"
+            type="button"
+            data-index="0"
+        >
+
+            <img
+                src="{{ url_for('static', filename='images/memory1.jpg') }}"
+                alt="A beautiful memory"
+            >
+
+        </button>
+
+
+        <!-- MEMORY 2 -->
+
+        <button
+            class="memory-photo"
+            type="button"
+            data-index="1"
+        >
+
+            <img
+                src="{{ url_for('static', filename='images/memory2.jpg') }}"
+                alt="Another beautiful memory"
+            >
+
+        </button>
+
+
+    </div>
+
+
+    <!-- PAGE NAVIGATION -->
+
+    <div class="page-navigation">
+
+        <a href="/petal4">
+
+            <button>
+                Previous Page 🔙
+            </button>
+
+        </a>
+
+
+        <a href="/petal6">
+
+            <button>
+                Continue ✨
+            </button>
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     MEMORY PREVIEW
+     ===================================================== -->
+
+<div
+    id="memoryPreviewModal"
+    class="memory-preview-modal"
+>
+
+
+    <!-- CLOSE -->
+
+    <button
+        id="memoryClose"
+        class="memory-close"
+        type="button"
+        aria-label="Close preview"
+    >
+
+        ✕
+
+    </button>
+
+
+    <!-- PREVIOUS -->
+
+    <button
+        id="memoryPrevious"
+        class="memory-arrow memory-left"
+        type="button"
+        aria-label="Previous photo"
+    >
+
+        ❮
+
+    </button>
+
+
+    <!-- IMAGE AREA -->
+
+    <div class="memory-preview-content">
+
+        <img
+            id="memoryPreviewImage"
+            src=""
+            alt="Memory preview"
+        >
+
+        <p class="memory-zoom-hint">
+
+            Pinch or double tap to zoom ✨
+
+        </p>
+
+    </div>
+
+
+    <!-- NEXT -->
+
+    <button
+        id="memoryNext"
+        class="memory-arrow memory-right"
+        type="button"
+        aria-label="Next photo"
+    >
+
+        ❯
+
+    </button>
+
+
+</div>
+
+
+
+<!-- PAGE SWITCH SOUND -->
+
+<audio id="pageSound" preload="auto">
+
+    <source
+        src="{{ url_for('static', filename='sounds/page-switch.mp3') }}"
+        type="audio/mpeg"
+    >
+
+</audio>
+
+
+
+<!-- MAIN JAVASCRIPT -->
+
+<script
+    src="{{ url_for('static', filename='js/script.js') }}"
+></script>
+
+
+
+<!-- =====================================================
+     MEMORY PREVIEW JAVASCRIPT
+     ===================================================== -->
+
+<!-- =====================================================
+     MEMORY PREVIEW JAVASCRIPT
+     ===================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const memoryPhotos =
+        document.querySelectorAll(".memory-photo");
+
+    const modal =
+        document.getElementById("memoryPreviewModal");
+
+    const previewImage =
+        document.getElementById("memoryPreviewImage");
+
+    const closeButton =
+        document.getElementById("memoryClose");
+
+    const previousButton =
+        document.getElementById("memoryPrevious");
+
+    const nextButton =
+        document.getElementById("memoryNext");
+
+
+    const images = [
+
+        "{{ url_for('static', filename='images/memory1.jpg') }}",
+
+        "{{ url_for('static', filename='images/memory2.jpg') }}"
+
+    ];
+
+
+    let currentIndex = 0;
+
+    let zoomLevel = 1;
+
+    let startDistance = 0;
+
+    let lastTap = 0;
+
+    let positionX = 0;
+    let positionY = 0;
+
+    let startX = 0;
+    let startY = 0;
+
+    let dragStartX = 0;
+    let dragStartY = 0;
+
+    let isDragging = false;
+
+
+    /* =====================================================
+       UPDATE IMAGE TRANSFORM
+       ===================================================== */
+
+    function updateTransform() {
+
+        previewImage.style.transform =
+            "translate(" +
+            positionX + "px, " +
+            positionY + "px) " +
+            "scale(" +
+            zoomLevel +
+            ")";
+
+    }
+
+
+    /* =====================================================
+       RESET IMAGE POSITION
+       ===================================================== */
+
+    function resetImage() {
+
+        zoomLevel = 1;
+
+        positionX = 0;
+        positionY = 0;
+
+        updateTransform();
+
+    }
+
+
+    /* =====================================================
+       OPEN MEMORY
+       ===================================================== */
+
+    function openMemory(index) {
+
+        currentIndex = index;
+
+        previewImage.src =
+            images[currentIndex];
+
+        resetImage();
+
+        modal.classList.add("show");
+
+        document.body.style.overflow = "hidden";
+
+        history.pushState(
+            {
+                memoryPreview: true
+            },
+            ""
+        );
+
+    }
+
+
+    /* =====================================================
+       CLOSE MEMORY
+       ===================================================== */
+
+    function closeMemory() {
+
+        modal.classList.remove("show");
+
+        document.body.style.overflow = "";
+
+        resetImage();
+
+    }
+
+
+    /* =====================================================
+       CHANGE MEMORY
+       ===================================================== */
+
+    function changeMemory() {
+
+        previewImage.style.opacity = "0";
+
+        setTimeout(function () {
+
+            previewImage.src =
+                images[currentIndex];
+
+            resetImage();
+
+            previewImage.style.opacity = "1";
+
+        }, 150);
+
+    }
+
+
+    /* =====================================================
+       NEXT MEMORY
+       ===================================================== */
+
+    function nextMemory() {
+
+        currentIndex++;
+
+        if (currentIndex >= images.length) {
+
+            currentIndex = 0;
+
+        }
+
+        changeMemory();
+
+    }
+
+
+    /* =====================================================
+       PREVIOUS MEMORY
+       ===================================================== */
+
+    function previousMemory() {
+
+        currentIndex--;
+
+        if (currentIndex < 0) {
+
+            currentIndex =
+                images.length - 1;
+
+        }
+
+        changeMemory();
+
+    }
+
+
+    /* =====================================================
+       OPEN PHOTO
+       ===================================================== */
+
+    memoryPhotos.forEach(function (photo) {
+
+        photo.addEventListener(
+            "click",
+            function () {
+
+                const index =
+                    parseInt(
+                        photo.dataset.index
+                    );
+
+                openMemory(index);
+
+            }
+
+        );
+
+    });
+
+
+    /* =====================================================
+       CLOSE BUTTON
+       ===================================================== */
+
+    closeButton.addEventListener(
+        "click",
+        function () {
+
+            closeMemory();
+
+            if (
+                history.state &&
+                history.state.memoryPreview
+            ) {
+
+                history.back();
+
+            }
+
+        }
+
+    );
+
+
+    /* =====================================================
+       NEXT BUTTON
+       ===================================================== */
+
+    nextButton.addEventListener(
+        "click",
+        function () {
+
+            nextMemory();
+
+        }
+
+    );
+
+
+    /* =====================================================
+       PREVIOUS BUTTON
+       ===================================================== */
+
+    previousButton.addEventListener(
+        "click",
+        function () {
+
+            previousMemory();
+
+        }
+
+    );
+
+
+    /* =====================================================
+       DOUBLE TAP ZOOM
+       ===================================================== */
+
+    previewImage.addEventListener(
+        "click",
+        function () {
+
+            const currentTime =
+                new Date().getTime();
+
+            const tapLength =
+                currentTime - lastTap;
+
+
+            if (
+                tapLength < 300 &&
+                tapLength > 0
+            ) {
+
+                if (zoomLevel === 1) {
+
+                    zoomLevel = 2;
+
+                } else {
+
+                    resetImage();
+
+                }
+
+                updateTransform();
+
+            }
+
+            lastTap = currentTime;
+
+        }
+
+    );
+
+
+    /* =====================================================
+       TOUCH START
+       ===================================================== */
+
+    previewImage.addEventListener(
+        "touchstart",
+        function (event) {
+
+            if (event.touches.length === 1) {
+
+                const touch =
+                    event.touches[0];
+
+                startX =
+                    touch.clientX;
+
+                startY =
+                    touch.clientY;
+
+                dragStartX =
+                    positionX;
+
+                dragStartY =
+                    positionY;
+
+                isDragging = true;
+
+            }
+
+
+            if (event.touches.length === 2) {
+
+                isDragging = false;
+
+                const touch1 =
+                    event.touches[0];
+
+                const touch2 =
+                    event.touches[1];
+
+
+                startDistance =
+                    Math.hypot(
+
+                        touch2.clientX -
+                        touch1.clientX,
+
+                        touch2.clientY -
+                        touch1.clientY
+
+                    );
+
+            }
+
+        },
+        {
+            passive: false
+        }
+
+    );
+
+
+    /* =====================================================
+       TOUCH MOVE
+       ===================================================== */
+
+    previewImage.addEventListener(
+        "touchmove",
+        function (event) {
+
+            /* DRAG WHEN ZOOMED */
+
+            if (
+                event.touches.length === 1 &&
+                zoomLevel > 1 &&
+                isDragging
+            ) {
+
+                event.preventDefault();
+
+                const touch =
+                    event.touches[0];
+
+
+                const moveX =
+                    touch.clientX -
+                    startX;
+
+                const moveY =
+                    touch.clientY -
+                    startY;
+
+
+                positionX =
+                    dragStartX +
+                    moveX;
+
+                positionY =
+                    dragStartY +
+                    moveY;
+
+
+                updateTransform();
+
+            }
+
+
+            /* PINCH ZOOM */
+
+            if (
+                event.touches.length === 2
+            ) {
+
+                event.preventDefault();
+
+                const touch1 =
+                    event.touches[0];
+
+                const touch2 =
+                    event.touches[1];
+
+
+                const currentDistance =
+                    Math.hypot(
+
+                        touch2.clientX -
+                        touch1.clientX,
+
+                        touch2.clientY -
+                        touch1.clientY
+
+                    );
+
+
+                if (startDistance > 0) {
+
+                    const scaleChange =
+                        currentDistance /
+                        startDistance;
+
+
+                    zoomLevel =
+                        Math.max(
+                            1,
+                            Math.min(
+                                3,
+                                zoomLevel *
+                                scaleChange
+                            )
+                        );
+
+
+                    updateTransform();
+
+                    startDistance =
+                        currentDistance;
+
+                }
+
+            }
+
+        },
+        {
+            passive: false
+        }
+
+    );
+
+
+    /* =====================================================
+       TOUCH END
+       ===================================================== */
+
+    previewImage.addEventListener(
+        "touchend",
+        function () {
+
+            isDragging = false;
+
+            startDistance = 0;
+
+        }
+
+    );
+
+
+    /* =====================================================
+       MOBILE BACK BUTTON
+       ===================================================== */
+
+    window.addEventListener(
+        "popstate",
+        function () {
+
+            if (
+                modal.classList.contains("show")
+            ) {
+
+                closeMemory();
+
+            }
+
+        }
+
+    );
+
+
+    /* =====================================================
+       CLICK OUTSIDE
+       ===================================================== */
+
+    modal.addEventListener(
+        "click",
+        function (event) {
+
+            if (event.target === modal) {
+
+                closeMemory();
+
+                if (
+                    history.state &&
+                    history.state.memoryPreview
+                ) {
+
+                    history.back();
+
+                }
+
+            }
+
+        }
+
+    );
+
+
+});
+
+</script>
+
+
+</body>
+
+</html>
